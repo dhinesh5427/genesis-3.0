@@ -1,0 +1,518 @@
+/* =====================================================================
+   IEEE HKN Genesis 3.0 — Stylesheet (Enhanced UI/UX Edition)
+   Sri Sairam Engineering College | IEEE HKN Nu Eta Chapter
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Design tokens
+   --------------------------------------------------------------------- */
+:root {
+  --bg: #0D1321;
+  --section: #1D2D44;
+  --section-alt: #162030;
+  --text: #F0EBD8;
+
+  /* Brand gradient #1 — Cool / Primary (blue → cyan) */
+  --primary: #4FACFE;
+  --primary-2: #00F2FE;
+  --gradient-primary: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+
+  /* Brand gradient #2 — Warm / Accent (orange → amber) */
+  --accent: #FF7A18;
+  --accent-2: #FFB347;
+  --gradient-accent: linear-gradient(135deg, #FF7A18 0%, #FFB347 100%);
+
+  /* Combined brand gradient — hero title / key headings */
+  --gradient-brand: linear-gradient(135deg, #4FACFE 0%, #00F2FE 35%, #FF7A18 70%, #FFB347 100%);
+
+  /* Registration closing highlight */
+  --reg-gradient: linear-gradient(135deg, #FF7A18 0%, #FFB347 50%, #FF7A18 100%);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ---------------------------------------------------------------------
+   2. Scroll-reveal animation system
+   --------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+.reveal-delay-6 { transition-delay: 0.48s; }
+
+/* Fade-in only (no vertical shift) */
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.fade-in.visible { opacity: 1; }
+
+/* ---------------------------------------------------------------------
+   3. Motion (ambient floats)
+   --------------------------------------------------------------------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255,122,24,0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(255,122,24,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,122,24,0); }
+}
+
+.float { animation: float 4s ease-in-out infinite; }
+.float-slow { animation: floatSlow 6s ease-in-out infinite; }
+.float-delay { animation: float 4s ease-in-out infinite 1.5s; }
+
+/* ---------------------------------------------------------------------
+   4. Glow effects
+   --------------------------------------------------------------------- */
+.glow-primary { box-shadow: 0 0 24px rgba(79,172,254,0.3); }
+.glow-accent  { box-shadow: 0 0 24px rgba(255,122,24,0.25); }
+.text-glow-accent { text-shadow: 0 0 20px rgba(255,122,24,0.5); }
+
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------------------------------------------------------------------
+   5. Surfaces / cards
+   --------------------------------------------------------------------- */
+.section-card {
+  background: var(--section);
+  border: 1px solid rgba(79,172,254,0.15);
+  border-radius: 16px;
+}
+
+/* ── Navbar ── */
+.navbar-glass {
+  background: rgba(13,19,33,0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(79,172,254,0.15);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+.navbar-glass.scrolled {
+  box-shadow: 0 4px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(79,172,254,0.12);
+  border-bottom-color: rgba(79,172,254,0.28);
+}
+
+/* ── Event cards ── */
+.event-card {
+  background: var(--section);
+  border: 1px solid rgba(79,172,254,0.12);
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  border-radius: 14px;
+}
+.event-card:hover {
+  border-color: rgba(255,179,71,0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 44px rgba(255,122,24,0.18);
+}
+
+/* ── Timeline ── */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79,172,254,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(79,172,254,0); }
+}
+.timeline-dot { animation: pulse-dot 2.5s ease-in-out infinite; }
+
+/* ── Team cards ── */
+.team-card {
+  background: var(--section);
+  border: 1px solid rgba(79,172,254,0.12);
+  border-radius: 14px;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.team-card:hover {
+  border-color: rgba(79,172,254,0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 32px rgba(79,172,254,0.12);
+}
+
+/* ── About blocks ── */
+.about-block {
+  background: var(--section);
+  border: 1px solid rgba(79,172,254,0.12);
+  border-radius: 14px;
+  padding: 28px 32px;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.about-block:hover {
+  border-color: rgba(79,172,254,0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(79,172,254,0.10);
+}
+
+/* ---------------------------------------------------------------------
+   6. Navigation
+   --------------------------------------------------------------------- */
+.nav-link {
+  color: #9CA3AF;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gradient-accent);
+  transition: width 0.25s;
+}
+.nav-link:hover { color: #F3F4F6; }
+.nav-link:hover::after { width: 100%; }
+
+.brand-logo {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.brand-logo:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+#mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+}
+#mobile-menu.open {
+  max-height: 480px;
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------
+   7. CTA Buttons — gradient + hover + glow
+   --------------------------------------------------------------------- */
+.cta-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #FF7A18 0%, #FFB347 50%, #FF7A18 100%);
+  background-size: 200% auto;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(255,122,24,0.40), 0 0 0 1px rgba(255,179,71,0.25);
+  transition: transform 0.25s ease, box-shadow 0.35s ease, background-position 0.5s ease;
+  isolation: isolate;
+}
+.cta-button::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #FF7A18, #FFB347);
+  filter: blur(18px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+.cta-button:hover {
+  transform: translateY(-4px) scale(1.04);
+  background-position: right center;
+  box-shadow: 0 18px 44px rgba(255,122,24,0.55), 0 0 40px rgba(255,179,71,0.40);
+}
+.cta-button:hover::after { opacity: 0.65; }
+.cta-button:active { transform: translateY(-1px) scale(0.98); }
+
+.cta-button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255,122,24,0.45);
+  color: var(--accent);
+  background: rgba(255,122,24,0.07);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.cta-button-outline:hover {
+  background: rgba(255,122,24,0.15);
+  border-color: rgba(255,179,71,0.75);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(255,122,24,0.22);
+}
+
+/* ---------------------------------------------------------------------
+   8. Registration countdown + "Closing Soon" banner
+   --------------------------------------------------------------------- */
+
+/* ── Closing Soon Banner ── */
+.reg-closing-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px 8px 14px;
+  border-radius: 100px;
+  background: rgba(255,122,24,0.12);
+  border: 1.5px solid rgba(255,179,71,0.45);
+  margin-bottom: 16px;
+}
+.reg-closing-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FF7A18;
+  flex-shrink: 0;
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
+.reg-closing-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Countdown blocks ── */
+.cd-box {
+  position: relative;
+  background: rgba(79,172,254,0.08);
+  border: 1px solid rgba(79,172,254,0.28);
+  border-radius: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+.cd-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gradient-primary);
+  opacity: 0;
+  filter: blur(20px);
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+.cd-box:hover {
+  transform: translateY(-5px);
+  border-color: rgba(79,172,254,0.6);
+  box-shadow: 0 12px 36px rgba(79,172,254,0.18);
+}
+.cd-box:hover::before { opacity: 0.4; }
+
+.cd-digit {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(79,172,254,0.55);
+  margin-top: 4px;
+}
+
+.cd-sep {
+  color: rgba(79,172,254,0.35);
+  font-weight: 200;
+  font-size: 2rem;
+  line-height: 1;
+  padding-bottom: 1.5rem;
+  user-select: none;
+}
+
+/* Full countdown section wrapper in hero */
+.hero-countdown-wrapper {
+  margin-top: 3rem;
+  padding: 2rem 2.5rem;
+  border-radius: 24px;
+  background: rgba(13,19,33,0.55);
+  border: 1px solid rgba(79,172,254,0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: inline-block;
+}
+
+/* ---------------------------------------------------------------------
+   9. Form inputs
+   --------------------------------------------------------------------- */
+.form-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(79,172,254,0.2);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px 16px;
+  width: 100%;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus {
+  border-color: rgba(255,122,24,0.55);
+  box-shadow: 0 0 0 3px rgba(255,122,24,0.09);
+}
+.form-input::placeholder { color: #6B7280; }
+
+/* ---------------------------------------------------------------------
+   10. Hero ambient orbs + venue tags
+   --------------------------------------------------------------------- */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.venue-tag {
+  background: rgba(255,122,24,0.08);
+  border: 1px solid rgba(255,122,24,0.22);
+  color: var(--accent-2);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+.venue-tag:hover {
+  background: rgba(255,122,24,0.14);
+  border-color: rgba(255,179,71,0.5);
+}
+
+/* ---------------------------------------------------------------------
+   11. Section spacing & background variations
+   --------------------------------------------------------------------- */
+.section-pad {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+  position: relative;
+}
+
+/* Section background alternation */
+.section-bg-primary { background: var(--bg) !important; }
+.section-bg-alt     { background: var(--section-alt) !important; }
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(79,172,254,0.25), rgba(255,122,24,0.2), transparent);
+}
+
+/* Soft radial accents behind alternating sections */
+.section-glow-primary { position: relative; isolation: isolate; }
+.section-glow-primary::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  translate: -50% 0;
+  width: 65vw;
+  max-width: 950px;
+  height: 460px;
+  background: radial-gradient(closest-side, rgba(79,172,254,0.09), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.section-glow-accent { position: relative; isolation: isolate; }
+.section-glow-accent::before {
+  content: '';
+  position: absolute;
+  top: -8%;
+  left: 50%;
+  translate: -50% 0;
+  width: 65vw;
+  max-width: 950px;
+  height: 420px;
+  background: radial-gradient(closest-side, rgba(255,122,24,0.07), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Section header accent line */
+.section-accent-line {
+  height: 3px;
+  width: 40px;
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------------------
+   12. Scrollbar
+   --------------------------------------------------------------------- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gradient-primary); border-radius: 4px; }
+
+/* ---------------------------------------------------------------------
+   13. Responsive refinements
+   --------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .section-pad { padding-top: 5rem; padding-bottom: 5rem; }
+  .about-block { padding: 22px 20px; }
+  .cd-box { border-radius: 14px; }
+  .hero-countdown-wrapper { padding: 1.5rem 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .cta-button, .cta-button-outline { width: 100%; }
+  .cd-box {
+    width: 4rem !important;
+    height: 4rem !important;
+  }
+  .cd-digit { font-size: 1.5rem !important; }
+  .hero-countdown-wrapper { padding: 1.25rem 1rem; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .float, .float-slow, .float-delay, .timeline-dot { animation: none; }
+  .reveal, .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cta-button, .cta-button-outline, .cd-box, .about-block,
+  .team-card, .event-card, .brand-logo { transition: none; }
+}
